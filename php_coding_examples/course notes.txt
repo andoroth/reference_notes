@@ -1,0 +1,15 @@
+https://bisqwit.iki.fi/story/howto/php/
+
+https://sacan.biomed.drexel.edu/index.php?id=course:bcomp2:web:homework&printview=1&noprinter=1
+
+Basic.html - #1
+fileUpload - #2 , gives file name size and first line of the file. This doesn’t work for some file types. I cant remember if ‘upload.php’ or ‘fileupload.php’ was the one I submitted for this homework, but I think both work similarly. 
+Session - #3. Also have an additional logout.php file that logs the user out. 
+Running Python from PHP - #4. Script is written in Python (getprostaterisk.py), executed using PHP (prostaterisk.php).
+
+If you wanted to create a database, I included his ‘db.php’ script. I also included one I wrote for a project ‘loadfile_database.py’ that can input any type of file into a table, though in this case it is written to load correctly for ‘JSON’ files. I did not include the ‘ensemble_download.py’ file that pulls the JSON online, but let me know if you want me to send that to you. 
+
+Below are his comments on my homework, the scripts aren’t perfect and need some minor adjustments. If something is not clear let me know. 
+
+Brennan
+
