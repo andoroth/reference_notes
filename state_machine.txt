@@ -1,0 +1,34 @@
+@startuml
+state EndPhase{
+  state DetermineGameEnd <<choice>>
+  Scoring -> Cleanup
+  }
+state ActivationPhase {
+  state CheckChainActivation <<choice>>
+  ChooseModel -> ExecuteAction : ModelSelected
+  ChooseModel --> ProcessPass : PlayerPassed
+  ExecuteAction --> ExecuteAction : ActionsRemaining
+  ExecuteAction --> CheckChainActivation : ActivationComplete
+  CheckChainActivation --> ExecuteAction : ChainActivate
+  CheckChainActivation --> ChangeActivePlayer
+  ProcessPass --> ChangeActivePlayer
+  ChangeActivePlayer --> CheckAvailableModels
+  CheckAvailableModels --> ChooseModel : UnactivatedModels
+  CheckAvailableModels --> Scoring : ModelsActivated
+  }
+state StartPhase{
+  Abilities <- Draw
+  }
+state InitiativePhase {
+  Flip -> Resolve
+  Resolve -> FlipResolution
+  FlipResolution --> Flip : NeedReflip
+  FlipResolution --> Draw : InitiativeDecided
+  }
+
+GameStart -> Flip
+Abilities --> ChooseModel
+  Cleanup --> DetermineGameEnd
+  DetermineGameEnd --> Flip : TurnComplete
+  DetermineGameEnd --> GameEnd : EndConditionReached
+@enduml

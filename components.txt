@@ -1,0 +1,72 @@
+@startuml
+struct Player
+enum LoSTarget {
+  Piece
+  Point
+}
+enum TerrainEffect {
+  Blocking
+  Dense
+  Concealing
+  Severe
+  Hazardous
+}
+struct LosCheck
+LosCheck : from_model: Handle<Model>
+LosCheck : to_target: LoSTarget
+LosCheck *-- LoSTarget
+enum BaseSize {
+  Small = 30
+  Medium = 40
+  Large = 50
+}
+enum StatType {
+  Defense
+  Willpower
+  Movement
+  Height
+}
+struct DamageProfile
+struct Trigger
+struct TargetNumber
+enum Range {
+  Melee
+  Projectile
+  Cast
+  Pulse
+  Aura
+  Base
+  Within
+}
+enum Action {
+Walk
+Charge
+Interact
+Disengage
+Concentrate
+Assist: target: Handle<Model>
+Attack: AttackAction
+Tactical: TacticalAction
+}
+struct AttackAction {
+name: String
+range: Range
+stat_value: u32
+resist: StatType
+effects: Vec<ActionEffect>
+triggers: Vec<Handle<Trigger>>
+}
+AttackAction *-- ActionEffect
+AttackAction *-- Trigger
+struct TacticalAction {
+name: String,
+range: Range,
+stat_value: Option<u32>,
+target_number: Option<TargetNumber>,
+effects: Vec<ActionEffect>,
+triggers: Vec<Handle<Trigger>>,
+}
+TacticalAction *-- TargetNumber
+TacticalAction *-- ActionEffect
+TacticalAction *-- Trigger
+@enduml

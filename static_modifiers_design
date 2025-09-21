@@ -1,0 +1,23 @@
+
+
+static_modifying_effect: modifying effect ID
+  source: Enum(Ability, action, etc)
+    Each Source contains the ID appropriate for the source type it is
+    Code can match against the source type, then retrieve the appropriate object from GameState to do logic and checks on
+modifier: generating modifying effect ID
+
+GameState stores collection of StaticEffects by ID
+  Effect is retrieved from GameState by ID, then the source is matched against, appropriate ID retrieved from GameState, and finally the Game structure can have logic executed against it
+
+modify_ability<T: Ability>(to_be_modified: T)
+
+for ability_modifying_effect in ability_modifying_effect_list:
+  modifier = ability_modifying_effect.create_modifier()
+  modifier.apply_modifiers()
+  modifier.modify(to_be_modified)
+  
+
+modify_aura<T: Aura>
+
+
+

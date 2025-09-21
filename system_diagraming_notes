@@ -1,0 +1,80 @@
+Stereotype - e.g. << Main >>, << One Shot >>,  << (C, ADD1B2) Testable >>
+
+Sequence
+  participart
+  actor
+  boundary
+  control
+  entity
+  database
+  collections
+  queue
+
+
+Usecase
+System Actors
+System itself
+Roles
+Interaction - use case
+Functional Requirements
+How users will interact with the system
+
+Class
+  abstract
+  abstract class
+  annotation
+  circle
+  () - circle short form
+  diamond
+  <> - diamond short form
+  class 
+  class_stereo << stereotype >>
+  dataclass
+  entity
+  enum
+  exception
+  interface
+  metaclass
+  protocol
+  record
+  stereotype
+  struct
+
+  Relationships:
+    Extension - specialization of class in a heirarchy
+    Implementation - Realization of an interface by a class
+    Composition - Part cannot exist without the whole
+    Aggregation - Part can exist independently of the whole
+    Dependency - object uses another object
+    Weak Dependency - Weaker use of another object?
+
+class Name {
+  {static} field
+  {abstract} method()
+}
+interface
+annotation
+enum
+
+package name {
+  class ClassName
+}
+
+Object
+
+
+Activity
+
+
+Component
+
+
+Deployment
+
+
+State
+
+
+Timing
+
+
